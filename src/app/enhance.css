@@ -1,0 +1,174 @@
+/* Enhancements + mobile pass. Loaded after globals.css, so these rules win. */
+
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { padding-bottom: env(safe-area-inset-bottom); }
+
+/* ── page enters like a sheet through the press ── */
+.page-in { animation: feed 0.55s var(--ease) both; }
+@keyframes feed { from { opacity: 0; transform: translateY(22px); } }
+
+
+/* ── hero sticker ── */
+.plate-wrap { position: relative; }
+.sticker { position: absolute; z-index: 3; width: clamp(96px, 14vw, 150px); right: -24px; bottom: -36px; transform: rotate(-10deg); filter: drop-shadow(5px 5px 0 var(--ink)); animation: bob 5s ease-in-out infinite; }
+.sticker { pointer-events: none; }
+.ln { padding-bottom: 0.16em; margin-bottom: -0.1em; }
+.sticker svg { width: 100%; height: auto; display: block; }
+.sticker .spin { transform-origin: 100px 100px; animation: spin 22s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: rotate(-4deg) translateY(-6px); } }
+
+/* wind on leaves */
+.wind { transform-box: fill-box; transform-origin: 50% 100%; transform: rotate(var(--w, 0deg)); transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.4, 1); }
+
+/* ── ledger ── */
+.ledger { display: grid; grid-template-columns: repeat(4, 1fr); border: 2px solid var(--ink); background: #fffaf0; box-shadow: var(--hard); }
+.led { padding: 1.8rem 1.5rem; border-right: 2px solid var(--ink); display: grid; gap: 0.4rem; }
+.led:last-child { border-right: 0; }
+.led b { font: 800 clamp(2.6rem, 6vw, 4.6rem)/1 var(--font-serif); font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; color: var(--c); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.led span { opacity: 0.75; }
+
+/* ── blog filter chips ── */
+.chips { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 2.5rem; }
+.chips button { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); padding: 0.55rem 1.1rem; min-height: 44px; cursor: pointer; transition: transform 0.15s, background 0.15s, box-shadow 0.15s; box-shadow: 3px 3px 0 var(--ink); }
+.chips button:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+.chips button.on { background: var(--indigo); color: var(--paper); transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+
+/* ── article end ── */
+.endmark { text-align: center; font-size: 1.6rem; color: var(--crimson); margin: 2.5rem 0 1rem; }
+.after { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; border: 2px solid var(--ink); background: var(--leaf); padding: 1.5rem; box-shadow: var(--hard); }
+.after p { font-size: 1.1rem; margin: 0; }
+.after .btn { background: var(--ink); }
+
+/* ── tablet & down ── */
+@media (max-width: 900px) {
+  .ledger { grid-template-columns: repeat(2, 1fr); }
+  .led:nth-child(2) { border-right: 0; }
+  .led:nth-child(-n + 2) { border-bottom: 2px solid var(--ink); }
+  .sticker { right: -6px; bottom: -28px; }
+}
+
+/* ── phones ── */
+@media (max-width: 600px) {
+  body { font-size: 1rem; }
+  .wrap, .narrow { width: calc(100% - 2rem); }
+  .section { padding: 3.2rem 0; }
+  h2 { font-size: clamp(1.9rem, 9vw, 2.6rem); margin-bottom: 1rem; }
+  .lead { font-size: 1.1rem; margin-top: 1rem; }
+
+  /* nav: bigger tap targets, full-width sheet */
+  .nav-in { padding: 0.55rem 0; }
+  .brand { font-size: 1.3rem; }
+  .menu-btn { min-height: 44px; min-width: 76px; }
+  .links { left: -1rem; right: -1rem; padding: 0.5rem 1rem 1.2rem; }
+  .links a:not(.btn) { padding: 1rem 0.5rem; font-size: 1rem; border-bottom: 2px solid var(--ink); }
+  .links .btn-sm { margin-top: 1rem; padding: 0.9rem; font-size: 0.95rem; }
+
+  /* hero */
+  .hero { padding: 1rem 0 3.5rem; }
+  .strip span:nth-child(2) { display: none; }
+  .hero-grid { margin-top: 2rem; gap: 2.5rem; }
+  .hero h1 { font-size: clamp(3rem, 16vw, 4.6rem); }
+  .cta { gap: 0.9rem; margin-top: 1.6rem; }
+  .cta .btn { flex: 1 1 100%; text-align: center; padding: 1rem; }
+  .plate { transform: rotate(0.8deg); box-shadow: 8px 8px 0 var(--indigo); padding: 0.8rem; margin-right: 8px; }
+  .plate::before { left: -12px; width: 70px; }
+  .plate::after { display: none; }
+  .pledges { flex-direction: column; align-items: stretch; gap: 0.6rem; margin-top: 0.4rem; }
+  .pledges button { min-height: 46px; text-align: left; font-size: 0.82rem; padding: 0.6rem 0.8rem; }
+  .caption { min-height: 4.6em; font-size: 0.85rem; }
+  .sticker { width: 84px; right: -2px; bottom: -34px; }
+  .hero { padding-bottom: 3rem; }
+
+  /* ledger */
+  .led { padding: 1.2rem 1rem; }
+
+  /* manifesto */
+  .manifesto { height: 230svh; }
+  .pin { height: 100svh; }
+  .man-text { font-size: clamp(1.55rem, 7.2vw, 2.2rem); line-height: 1.22; }
+
+  /* programmes: show the blurb under the title */
+  .prog { grid-template-columns: 38px 1fr 28px; gap: 0.3rem 0.8rem; padding: 1.4rem 0.4rem; }
+  .prog h3 { font-size: 1.8rem; }
+  .prog p { display: block; grid-column: 2 / -1; font-size: 0.95rem; }
+  .prog .arrow { grid-row: 1; grid-column: 3; font-size: 1.5rem; }
+
+  /* tickets */
+  .tickets { grid-template-columns: 1fr; gap: 1.6rem; }
+  .ticket { grid-template-columns: 78px 1fr; }
+  .stub b { font-size: 2.4rem; }
+  .tk-body { padding: 1rem 1rem 2.2rem; }
+  .tk-body h3 { font-size: 1.2rem; }
+
+  /* posts */
+  .posts { grid-template-columns: 1fr; gap: 1.8rem; }
+  .vein, .post.feature .vein { height: 140px; min-height: 0; }
+  .post-body { padding: 1.2rem; }
+
+  /* team: two-up badges */
+  .badges { grid-template-columns: repeat(2, 1fr); gap: 2.2rem 1rem; }
+  .band { height: 60px; padding-top: 8px; }
+  .avatar { width: 68px; height: 68px; margin-top: -34px; font-size: 1.4rem; }
+  .badge h3 { font-size: 1.05rem; }
+  .badge { padding-bottom: 1.1rem; box-shadow: 4px 4px 0 var(--c); }
+  .badge .mono { font-size: 0.66rem; }
+  .chip { font-size: 0.62rem; }
+
+  /* about */
+  .inks { grid-template-columns: 1fr; gap: 1.4rem; }
+  .ink-card .sw { height: 90px; }
+  .overprint { height: 150px; transform: scale(0.78); transform-origin: left top; margin-bottom: 0; }
+  .spec .big { font-size: 4rem !important; }
+
+  /* page heads */
+  .page-head { padding: 3rem 0 2.5rem; }
+  .page-head h1 { font-size: clamp(2.5rem, 12.5vw, 3.6rem); }
+  .ph-art { right: -110px; top: 5%; opacity: 0.28; }
+
+  /* closing CTA */
+  .pc-in { padding: 3.5rem 0; gap: 2.5rem; }
+  .pluscta h2 { font-size: clamp(2.8rem, 15vw, 4.2rem); }
+  .bigplus { max-width: 230px; }
+  .pc-in .btn { display: block; text-align: center; }
+
+  /* article */
+  .prose { padding-top: 2.5rem; }
+  .prose p { font-size: 1.1rem; }
+  .prose p:first-of-type::first-letter { font-size: 4.4rem; }
+  .byline { flex-wrap: wrap; gap: 0.4rem 1rem; }
+  .after { padding: 1.2rem; }
+  .after .btn { width: 100%; text-align: center; }
+  .chips button { flex: 1; }
+
+  /* forms: 16px+ inputs stop iOS zooming */
+  .pform input, .pform select, .pform textarea { font-size: 1.1rem; }
+  .pform .btn { justify-self: stretch !important; text-align: center; }
+  .row { flex-wrap: wrap; }
+
+  /* footer */
+  .footer { padding: 3rem 0 calc(2rem + env(safe-area-inset-bottom)); }
+  .foot-word { gap: 0.8rem; }
+  .foot-links { gap: 0.9rem 1.4rem; margin-top: 2.2rem; }
+}
+
+/* ── touch devices: no hover, so give every hover effect a press state ── */
+@media (hover: none) {
+  body::after { mix-blend-mode: normal; opacity: 0.12; }
+  .prog:active::before { transform: none; }
+  .prog:active, .prog:active h3 { color: var(--paper); }
+  .ticket:active { transform: rotate(0deg) scale(0.985); }
+  .post:active { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
+  .badge:active { animation: swing 1.2s ease-out; }
+  .links a:not(.btn):active::before { transform: scaleY(1); }
+  .links a:not(.btn):active { color: var(--paper); }
+}
+@media (hover: none) and (max-width: 600px) {
+  .links a:not(.btn)::before { display: none; }
+  .links a:not(.btn):active { background: var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-in, .sticker, .sticker .spin { animation: none !important; }
+
+}

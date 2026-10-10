@@ -7,6 +7,7 @@ import "./globals.css";
 import "./enhance.css";
 import "./detail.css";
 import "./team.css";
+import "./pledge.css";
 
 // Three voices, each with a job:
 // Fraunces: soft, "wonky" serif. Its curves read as organic growth; it is Kamakshi's rooted, human voice.
@@ -19,10 +20,11 @@ const mono = DM_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["40
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f5efe3" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
+  metadataBase: new URL("https://kamakshihfs.vercel.app"),
   title: { default: "Kamakshi & HeForShe · KIIT", template: "%s · Kamakshi" },
   description: "Kamakshi & HeForShe KIIT: a student society standing together for gender equality.",
-  openGraph: { title: "Kamakshi & HeForShe · KIIT", images: ["/logo.png"] },
+  openGraph: { title: "Kamakshi & HeForShe · KIIT", type: "website", siteName: "Kamakshi" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

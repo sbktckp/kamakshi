@@ -12,7 +12,7 @@ export type Leader = {
   ink: string;
 };
 
-export const leaders: Leader[] = [
+const all: Leader[] = [
   {
     slug: "rajashree-ghosh",
     name: "Rajashree Ghosh",
@@ -84,3 +84,7 @@ export const ceremony = {
   alt: "The 2026–27 KSAC Student Society Induction Ceremony: faculty and student office-bearers standing together on stage",
   caption: "KSAC Student Society Induction Ceremony 2026–27: our new office-bearers on stage with faculty.",
 };
+
+// Display order (presidents, then vice presidents).
+const ORDER = ["anand-jadon", "riyansha-sahoo", "rajashree-ghosh", "nandini", "krishna-agarwal", "aanya-sinha"];
+export const leaders: Leader[] = ORDER.map((s) => all.find((l) => l.slug === s)!);

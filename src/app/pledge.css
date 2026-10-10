@@ -1,0 +1,43 @@
+/* Pledge picker + planting feedback. */
+
+.picker { border-top: 2px solid var(--ink); padding-top: 0.9rem; display: grid; gap: 0.8rem; }
+.pick-label { color: var(--crimson); margin: 0; font-weight: 500; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.opts button {
+  min-height: 48px; padding: 0.5rem 0.6rem; cursor: pointer; background: var(--paper); color: var(--ink);
+  border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font: 500 0.78rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.opts button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.opts button.on { background: var(--leaf); transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.chosen { margin: 0; min-height: 2.7em; font: italic 600 1.08rem/1.35 var(--font-serif); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.plant { width: 100%; text-align: center; }
+.plant:disabled { opacity: 0.5; cursor: not-allowed; }
+.share { background: none; border: 2px dashed var(--ink); padding: 0.7rem; min-height: 46px; cursor: pointer; font-weight: 500; }
+.share:hover { background: var(--paper); }
+.share:active { background: var(--leaf); }
+
+.bump { display: inline-block; animation: bump 0.6s cubic-bezier(0.3, 1.8, 0.4, 1); }
+@keyframes bump { 40% { transform: scale(1.7); } }
+
+.ping { fill: none; stroke: var(--crimson); stroke-width: 4; transform-box: fill-box; transform-origin: center; animation: ping 1.4s ease-out 2 both; }
+.ping.p2 { animation-delay: 0.45s; }
+@keyframes ping { from { transform: scale(0.4); opacity: 1; } to { transform: scale(3); opacity: 0; } }
+
+/* home: two featured posts */
+.posts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+  .posts.two { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .sticker { display: none; }
+  .plate { padding: 0.7rem 0.7rem 0.9rem; }
+  .plate-meta { font-size: 0.7rem; }
+  .caption { min-height: 3.6em; padding: 0.6rem 0; font-size: 0.82rem; }
+  .opts button { min-height: 52px; font-size: 0.74rem; }
+  .plant { padding: 1.05rem; font-size: 1.05rem; position: relative; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ping, .bump { animation: none !important; }
+}

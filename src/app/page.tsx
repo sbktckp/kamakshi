@@ -105,8 +105,8 @@ export default function Home() {
           </Reveal>
           <Link href="/blog" className="more">All posts →</Link>
         </div>
-        <div className="posts">
-          {posts.map((p, i) => (
+        <div className="posts two">
+          {posts.slice(0, 2).map((p, i) => (
             <Reveal key={p.slug} delay={i * 90} className={i === 0 ? "feature-wrap" : ""}>
               <PostCard p={p} />
             </Reveal>
@@ -120,7 +120,7 @@ export default function Home() {
             <p className="label mono">Leadership · 2026–27</p>
             <h2>Three presidents. Three vice presidents. One society.</h2>
             <p className="lead" style={{ marginTop: 0 }}>
-              Meet Rajashree, Riyansha, Anand, Aanya, Krishna and Nandini, the team steering Kamakshi this year, in their own words.
+              Meet Anand, Riyansha, Rajashree, Nandini, Krishna and Aanya, the team steering Kamakshi this year, in their own words.
             </p>
             <div className="cta">
               <Link href="/team" className="btn">Meet the team →</Link>

@@ -67,9 +67,9 @@ blockquote.pull cite { display: block; margin-top: 0.8rem; font-style: normal; c
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { padding: 0 0 1.2rem; max-width: 60ch; animation: fade 0.4s both; }
 
-.hl { list-style: none; padding: 0; display: grid; gap: 0.9rem; }
-.hl li { position: relative; padding-left: 2rem; font-size: 1.1rem; }
-.hl li::before { content: "✦"; position: absolute; left: 0; color: var(--crimson); }
+.ev-highlights { list-style: none; padding: 0; display: grid; gap: 0.9rem; }
+.ev-highlights li { position: relative; padding-left: 2rem; font-size: 1.1rem; }
+.ev-highlights li::before { content: "✦"; position: absolute; left: 0; color: var(--crimson); }
 .ledger.sm { margin: 2.2rem 0 0.5rem; }
 
 /* ── gallery ── */

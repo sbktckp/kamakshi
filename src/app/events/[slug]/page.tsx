@@ -81,7 +81,7 @@ export default async function EventPage({ params }: Props) {
               {e.highlights && (
                 <>
                   <h2>Highlights</h2>
-                  <ul className="hl">{e.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+                  <ul className="ev-highlights">{e.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
                 </>
               )}
               {e.quotes?.map((q) => (

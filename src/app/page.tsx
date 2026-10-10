@@ -19,7 +19,7 @@ const progs = [
 ];
 
 export default function Home() {
-  const upcoming = events.filter((e) => e.status === "upcoming").slice(0, 3);
+  const upcoming = events.filter((e) => e.status === "upcoming").slice(0, 2);
   const tilts = [-1.8, 1.2, -0.8];
   return (
     <>
@@ -88,7 +88,7 @@ export default function Home() {
           </Reveal>
           <Link href="/events" className="more">Every event →</Link>
         </div>
-        <div className="tickets">
+        <div className="tickets two">
           {upcoming.map((e, i) => (
             <Reveal key={e.title} kind="stamp" delay={i * 120}>
               <EventCard e={e} tilt={tilts[i]} />

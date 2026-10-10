@@ -25,10 +25,10 @@
 @keyframes ping { from { transform: scale(0.4); opacity: 1; } to { transform: scale(3); opacity: 0; } }
 
 /* home: two featured posts */
-.posts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.posts.two, .tickets.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 @media (max-width: 900px) {
-  .posts.two { grid-template-columns: 1fr; }
+  .posts.two, .tickets.two { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .sticker { display: none; }

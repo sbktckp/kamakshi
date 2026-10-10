@@ -41,3 +41,11 @@
 @media (prefers-reduced-motion: reduce) {
   .ping, .bump { animation: none !important; }
 }
+
+/* legend + extras */
+.legend { display: flex; gap: 1.2rem; margin: 0.5rem 0 0.4rem; font-size: 0.68rem; opacity: 0.8; }
+.legend .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50% 0 50% 0; border: 2px solid var(--ink); margin-right: 5px; vertical-align: -1px; transform: rotate(-20deg); }
+.legend .g { background: var(--leaf); } .legend .r { background: var(--crimson); }
+.maxnote { margin: 0; font-size: 0.7rem; text-transform: none; letter-spacing: 0; opacity: 0.8; }
+.clear { background: none; border: 0; padding: 0.4rem; min-height: 40px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; opacity: 0.6; font-size: 0.7rem; }
+.clear:hover { opacity: 1; color: var(--crimson); }

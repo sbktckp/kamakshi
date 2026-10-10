@@ -5,11 +5,10 @@ import { buildTree } from "@/lib/tree";
 // Every pledge is a leaf. Demo: leaves persist in localStorage; production: a Supabase `pledges` table + realtime.
 
 const tree = buildTree();
+const v = tree.view;
 const BASE = 78;
 const KEY = "kamakshi-leaves";
 const LEAF = "M0 0C7-5 8-17 0-26-8-17-7-5 0 0Z";
-const PAD = 30; // side padding so outer leaves are never clipped
-const TOP = 110; // the tree starts around y=150, so the viewBox is cropped to keep it large on small screens
 const PLEDGES = [
   { short: "Speak up", text: "I will speak up when I see bias." },
   { short: "Share the mic", text: "I will share the mic." },
@@ -18,6 +17,15 @@ const PLEDGES = [
 ];
 const WHO = ["a first-year, CSE", "a final-year, Law", "a Kamakshi volunteer", "an alum", "a faculty ally", "a hostel warden"];
 const IDLE = "Tap or hover a leaf. Every one is a promise someone made.";
+const MAX_MINE = 5; // per device, so one visitor can't fill the tree
+
+// Green community leaves grow in first. Leaves you planted on an earlier visit follow them.
+// A leaf you plant right now has no delay, so it pops the moment you tap.
+const leafDelay = (i: number, restored: number) => {
+  if (i < BASE) return 2.1 + i * 0.035;
+  if (i - BASE < restored) return 2.1 + BASE * 0.035 + 0.5 + (i - BASE) * 0.25;
+  return 0;
+};
 
 export default function PledgeTree() {
   const [mine, setMine] = useState<string[]>([]);
@@ -26,13 +34,18 @@ export default function PledgeTree() {
   const [pick, setPick] = useState(0);
   const [fresh, setFresh] = useState<number | null>(null);
   const [planted, setPlanted] = useState(false);
+  const [restored, setRestored] = useState(0); // leaves loaded from storage: they grow in AFTER the community's
   const svg = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- read after mount to avoid a hydration mismatch
-      if (raw) setMine(JSON.parse(raw));
+      if (raw) {
+        const saved: string[] = JSON.parse(raw).slice(0, MAX_MINE);
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- read after mount to avoid a hydration mismatch
+        setMine(saved);
+        setRestored(saved.length);
+      }
     } catch {}
   }, []);
 
@@ -44,9 +57,21 @@ export default function PledgeTree() {
 
   const total = BASE + mine.length;
   const full = total >= tree.slots.length;
+  const maxed = mine.length >= MAX_MINE;
+
+  const clear = () => {
+    setMine([]);
+    setRestored(0);
+    setPlanted(false);
+    setFresh(null);
+    setNote("Your leaves were removed.");
+    try {
+      localStorage.removeItem(KEY);
+    } catch {}
+  };
 
   const plant = () => {
-    if (full) return;
+    if (full || maxed) return;
     const text = PLEDGES[pick].text;
     const next = [...mine, text];
     setMine(next);
@@ -77,9 +102,9 @@ export default function PledgeTree() {
     const el = svg.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    const k = (600 + PAD * 2) / r.width;
-    const px = (e.clientX - r.left) * k - PAD;
-    const py = (e.clientY - r.top) * k + TOP;
+    const k = v.w / r.width;
+    const px = (e.clientX - r.left) * k + v.x;
+    const py = (e.clientY - r.top) * k + v.y;
     el.querySelectorAll<SVGGElement>("g[data-leaf]").forEach((g) => {
       const dx = Number(g.dataset.x) - px;
       const dy = Number(g.dataset.y) - py;
@@ -107,10 +132,14 @@ export default function PledgeTree() {
           <b key={total} className="bump">{total}</b> leaves
         </span>
       </div>
+      <p className="legend mono" aria-hidden="true">
+        <span><i className="dot g" /> community</span>
+        <span><i className="dot r" /> yours{mine.length > 0 ? ` (${mine.length})` : ""}</span>
+      </p>
 
       <svg
         ref={svg}
-        viewBox={`${-PAD} ${TOP} ${600 + PAD * 2} ${600 - TOP - 15}`}
+        viewBox={`${v.x.toFixed(0)} ${v.y.toFixed(0)} ${v.w.toFixed(0)} ${v.h.toFixed(0)}`}
         role="img"
         aria-label="A tree shaped like a woman, her arms branching into leaves. Each leaf is a pledge."
         onPointerMove={blow}
@@ -149,7 +178,7 @@ export default function PledgeTree() {
                   <path
                     className={`leaf ${isMine ? "mine" : i % 3 === 0 ? "leaf-b" : ""}`}
                     d={LEAF}
-                    style={{ animationDelay: isMine ? "0s" : `${2.1 + i * 0.035}s` }}
+                    style={{ animationDelay: `${leafDelay(i, restored)}s` }}
                   />
                 </g>
               </g>
@@ -176,12 +205,18 @@ export default function PledgeTree() {
           ))}
         </div>
         <p className="chosen">“{PLEDGES[pick].text}”</p>
-        <button className="btn plant" onClick={plant} disabled={full}>
-          {full ? "The tree is full" : "Plant my leaf →"}
+        <button className="btn plant" onClick={plant} disabled={full || maxed}>
+          {full ? "The tree is full" : maxed ? `You've planted ${MAX_MINE} leaves` : "Plant my leaf →"}
         </button>
+        {maxed && <p className="mono maxnote">That&apos;s your limit. Share it and invite a friend to plant theirs.</p>}
         {planted && (
           <button className="share mono" onClick={share}>
             Share my pledge ↗
+          </button>
+        )}
+        {mine.length > 0 && (
+          <button className="clear mono" onClick={clear}>
+            Remove my leaves
           </button>
         )}
       </div>
